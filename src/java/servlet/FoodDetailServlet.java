@@ -11,6 +11,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 @WebServlet(name = "FoodDetailServlet", urlPatterns = {"/FoodDetailServlet"})
 public class FoodDetailServlet extends HttpServlet {
@@ -45,6 +46,16 @@ public class FoodDetailServlet extends HttpServlet {
         }
 
         if (food != null) {
+            HttpSession session = request.getSession(false);
+            String returnUrl = request.getParameter("returnUrl");
+            if ((returnUrl == null || returnUrl.isEmpty()) && session != null) {
+                returnUrl = (String) session.getAttribute("lastSearchUrl");
+            }
+            if (returnUrl == null || returnUrl.isEmpty()) {
+                returnUrl = request.getContextPath() + "/SearchFoodServlet";
+            }
+
+            request.setAttribute("returnUrl", returnUrl);
             request.setAttribute("foodDetail", food);
             request.getRequestDispatcher("/WEB-INF/Customer/FoodDetailInterface.jsp").forward(request, response);
         } else {

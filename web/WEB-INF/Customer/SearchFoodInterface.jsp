@@ -15,10 +15,13 @@
             <div class="search-form">
                 <form action="${pageContext.request.contextPath}/SearchFoodServlet" method="get">
                     <input type="text"
-                           name="keyword"
-                           value="${requestScope.searchKeyword}"
-                           placeholder="Nhập tên món ăn bạn muốn tìm..."
-                           required>
+                        name="keyword"
+                        value="${requestScope.searchKeyword}"
+                        placeholder="Nhập tên món ăn..."
+                        required
+                        oninvalid="this.setCustomValidity('Vui lòng nhập tên món ăn')"
+                        oninput="this.setCustomValidity('')">
+
                     <button type="submit">🔍 Tìm kiếm</button>
                 </form>
             </div>
