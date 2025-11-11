@@ -51,7 +51,7 @@ h1 {
     width: 100%;
     padding: 12px 20px;
     margin: 8px 0;
-    background: #71c7ff;
+    background: #0b65a5;
     color: white;
     text-decoration: none;
     border-radius: 8px;
@@ -63,7 +63,7 @@ h1 {
 }
 
 .menu-button:hover {
-    background: #a4dcff;
+    background: #085c98;
 }
 
 .icon {
@@ -80,7 +80,7 @@ h1 {
 }
 
 .global-header {
-    background: #7cc9ff;
+    background: #085c98;
     color: #fff;
     text-align: center;
     padding: 16px;

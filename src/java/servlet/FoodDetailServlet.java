@@ -16,7 +16,7 @@ import javax.servlet.http.HttpSession;
 @WebServlet(name = "FoodDetailServlet", urlPatterns = {"/FoodDetailServlet"})
 public class FoodDetailServlet extends HttpServlet {
 
-    private final FoodDAO foodDAO = new FoodDAO();
+    FoodDAO foodDAO = new FoodDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

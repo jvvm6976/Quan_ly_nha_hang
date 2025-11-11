@@ -14,6 +14,16 @@
         <url-pattern>/MainCustomerInterface</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>MainManagerInterface</servlet-name>
+        <jsp-file>/WEB-INF/Manager/MainManagerInterface.jsp</jsp-file>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>MainManagerInterface</servlet-name>
+        <url-pattern>/MainManagerInterface</url-pattern>
+    </servlet-mapping>
+
     <welcome-file-list>
         <welcome-file>MainCustomerInterface</welcome-file>
     </welcome-file-list>

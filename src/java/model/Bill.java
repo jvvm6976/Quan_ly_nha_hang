@@ -3,8 +3,7 @@ package model;
 import java.sql.Timestamp;
 
 /**
- * Model class cho tblBill
- * Đại diện cho hóa đơn trong hệ thống
+ * Bill model stores only the essential fields, no nested entity references.
  */
 public class Bill {
     private String id;
@@ -12,31 +11,29 @@ public class Bill {
     private Timestamp paymentTime;
     private String note;
 
-    // Foreign keys
-    private Integer sellerId;
-    private Integer foodOrderId;
     private Integer customerId;
-
-    // Thông tin bổ sung từ JOIN (không lưu trong DB)
     private String customerName;
+    private String customerPhone;
+    private Integer sellerId;
     private String sellerName;
 
-    // Constructors
     public Bill() {
     }
 
     public Bill(String id, Float totalPrice, Timestamp paymentTime, String note,
-                Integer sellerId, Integer foodOrderId, Integer customerId) {
+                Integer customerId, String customerName, String customerPhone,
+                Integer sellerId, String sellerName) {
         this.id = id;
         this.totalPrice = totalPrice;
         this.paymentTime = paymentTime;
         this.note = note;
-        this.sellerId = sellerId;
-        this.foodOrderId = foodOrderId;
         this.customerId = customerId;
+        this.customerName = customerName;
+        this.customerPhone = customerPhone;
+        this.sellerId = sellerId;
+        this.sellerName = sellerName;
     }
 
-    // Getters and Setters
     public String getId() {
         return id;
     }
@@ -69,22 +66,6 @@ public class Bill {
         this.note = note;
     }
 
-    public Integer getSellerId() {
-        return sellerId;
-    }
-
-    public void setSellerId(Integer sellerId) {
-        this.sellerId = sellerId;
-    }
-
-    public Integer getFoodOrderId() {
-        return foodOrderId;
-    }
-
-    public void setFoodOrderId(Integer foodOrderId) {
-        this.foodOrderId = foodOrderId;
-    }
-
     public Integer getCustomerId() {
         return customerId;
     }
@@ -99,6 +80,22 @@ public class Bill {
 
     public void setCustomerName(String customerName) {
         this.customerName = customerName;
+    }
+
+    public String getCustomerPhone() {
+        return customerPhone;
+    }
+
+    public void setCustomerPhone(String customerPhone) {
+        this.customerPhone = customerPhone;
+    }
+
+    public Integer getSellerId() {
+        return sellerId;
+    }
+
+    public void setSellerId(Integer sellerId) {
+        this.sellerId = sellerId;
     }
 
     public String getSellerName() {
@@ -116,7 +113,7 @@ public class Bill {
                 ", totalPrice=" + totalPrice +
                 ", paymentTime=" + paymentTime +
                 ", customerId=" + customerId +
-                ", customerName='" + customerName + '\'' +
+                ", sellerId=" + sellerId +
                 '}';
     }
 }

@@ -19,7 +19,7 @@ import javax.servlet.http.HttpSession;
 @WebServlet(name = "SearchFoodServlet", urlPatterns = {"/SearchFoodServlet"})
 public class SearchFoodServlet extends HttpServlet {
 
-    private final FoodDAO foodDAO = new FoodDAO();
+    FoodDAO foodDAO = new FoodDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -28,7 +28,7 @@ public class SearchFoodServlet extends HttpServlet {
         HttpSession session = request.getSession();
         String keyword = request.getParameter("keyword");
 
-        if (keyword == null) {
+        if (keyword == null || keyword.trim()=="") {
             session.setAttribute("lastSearchUrl", request.getContextPath() + "/SearchFoodServlet");
             request.getRequestDispatcher("/WEB-INF/Customer/SearchFoodInterface.jsp").forward(request, response);
             return;

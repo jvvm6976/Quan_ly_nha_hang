@@ -17,7 +17,9 @@ public class Customer extends Member {
                     String phone, String note) {
         super(id, name, username, password, birthDate, address, email, phone, "CUSTOMER", note);
     }
-
+    public Customer(Integer id, String name){
+        super(id,name);
+    }
     @Override
     public String toString() {
         return "Customer{" +

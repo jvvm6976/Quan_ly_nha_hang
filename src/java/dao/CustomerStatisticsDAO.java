@@ -28,6 +28,9 @@ public class CustomerStatisticsDAO extends DAO {
      * @throws SQLException
      */
     public List<CustomerStatistics> getCustomerList(Timestamp startDate, Timestamp endDate) throws SQLException {
+        if (startDate == null || endDate == null) {
+            throw new IllegalArgumentException("startDate và endDate là bắt buộc");
+        }
         List<CustomerStatistics> customerList = new ArrayList<>();
 
         String sql = "SELECT " +
@@ -35,11 +38,11 @@ public class CustomerStatisticsDAO extends DAO {
                 "    m.name AS customerName, " +
                 "    m.phone, " +
                 "    m.email, " +
-                "    COUNT(DISTINCT b.id) AS totalOrders, " +
+                "    COUNT(DISTINCT b.id) AS totalBill, " +
                 "    COALESCE(SUM(b.totalPrice), 0) AS totalRevenue " +
                 "FROM tblCustomer c " +
                 "INNER JOIN tblMember m ON c.tblMemberId = m.id " +
-                "LEFT JOIN tblBill b ON c.tblMemberId = b.tblCustomerId " +
+                "INNER JOIN tblBill b ON c.tblMemberId = b.tblCustomerId " +
                 "WHERE b.paymentTime BETWEEN ? AND ? " +
                 "GROUP BY c.tblMemberId, m.name, m.phone, m.email " +
                 "ORDER BY totalRevenue DESC";
@@ -53,13 +56,12 @@ public class CustomerStatisticsDAO extends DAO {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     CustomerStatistics stat = new CustomerStatistics();
-                    stat.setCustomerId(rs.getInt("customerId"));
-                    stat.setCustomerName(rs.getString("customerName"));
+                    stat.setId(rs.getInt("customerId"));
+                    stat.setName(rs.getString("customerName"));
                     stat.setPhone(rs.getString("phone"));
                     stat.setEmail(rs.getString("email"));
-                    stat.setTotalOrders(rs.getInt("totalOrders"));
+                    stat.settotalBill(rs.getInt("totalBill"));
                     stat.setTotalRevenue(rs.getFloat("totalRevenue"));
-
                     customerList.add(stat);
                 }
             }
@@ -69,44 +71,50 @@ public class CustomerStatisticsDAO extends DAO {
     }
 
     /**
-     * Lấy tất cả khách hàng theo doanh thu (không lọc thời gian)
-     *
-     * @return List của CustomerStatistics
-     * @throws SQLException
+     * Tính tổng doanh thu của tất cả khách hàng trong khoảng thời gian.
      */
-    public List<CustomerStatistics> getAllCustomers() throws SQLException {
-        List<CustomerStatistics> customerList = new ArrayList<>();
-
-        String sql = "SELECT " +
-                "    c.tblMemberId AS customerId, " +
-                "    m.name AS customerName, " +
-                "    m.phone, " +
-                "    m.email, " +
-                "    COUNT(DISTINCT b.id) AS totalOrders, " +
-                "    COALESCE(SUM(b.totalPrice), 0) AS totalRevenue " +
-                "FROM tblCustomer c " +
-                "INNER JOIN tblMember m ON c.tblMemberId = m.id " +
-                "LEFT JOIN tblBill b ON c.tblMemberId = b.tblCustomerId " +
-                "GROUP BY c.tblMemberId, m.name, m.phone, m.email " +
-                "ORDER BY totalRevenue DESC";
+    public float getTotalRevenue(Timestamp startDate, Timestamp endDate) throws SQLException {
+        if (startDate == null || endDate == null) {
+            throw new IllegalArgumentException("startDate và endDate là bắt buộc");
+        }
+        String sql = "SELECT COALESCE(SUM(b.totalPrice), 0) AS totalRevenue FROM tblBill b " +
+                "WHERE b.paymentTime BETWEEN ? AND ?";
 
         try (Connection conn = getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setTimestamp(1, startDate);
+            ps.setTimestamp(2, endDate);
 
-            while (rs.next()) {
-                CustomerStatistics stat = new CustomerStatistics();
-                stat.setCustomerId(rs.getInt("customerId"));
-                stat.setCustomerName(rs.getString("customerName"));
-                stat.setPhone(rs.getString("phone"));
-                stat.setEmail(rs.getString("email"));
-                stat.setTotalOrders(rs.getInt("totalOrders"));
-                stat.setTotalRevenue(rs.getFloat("totalRevenue"));
-
-                customerList.add(stat);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getFloat("totalRevenue");
+                }
             }
         }
+        return 0f;
+    }
 
-        return customerList;
+    /**
+     * Đếm số khách hàng phát sinh doanh thu trong khoảng thời gian.
+     */
+    public int getCustomerCount(Timestamp startDate, Timestamp endDate) throws SQLException {
+        if (startDate == null || endDate == null) {
+            throw new IllegalArgumentException("startDate và endDate là bắt buộc");
+        }
+        String sql = "SELECT COUNT(DISTINCT b.tblCustomerId) AS customerCount FROM tblBill b " +
+                "WHERE b.paymentTime BETWEEN ? AND ?";
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setTimestamp(1, startDate);
+            ps.setTimestamp(2, endDate);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("customerCount");
+                }
+            }
+        }
+        return 0;
     }
 }

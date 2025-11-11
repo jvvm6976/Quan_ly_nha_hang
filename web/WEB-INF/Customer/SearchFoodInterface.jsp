@@ -25,7 +25,7 @@
                            oninvalid="this.setCustomValidity('Vui lòng nhập tên món ăn')"
                            oninput="this.setCustomValidity('')">
 
-                    <button type="submit">🔍 Tìm kiếm</button>
+                    <button type="submit">Tìm kiếm</button>
                 </form>
             </div>
             
@@ -45,6 +45,7 @@
                         <table>
                             <thead>
                                 <tr>
+                                    <th>STT</th>
                                     <th>Tên món ăn</th>
                                     <th>Giá bán (VND)</th>
                                     <th class="col-thumb">Ảnh</th>
@@ -52,7 +53,9 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <% for (Food food : foodList) {
+                                <%
+                                    int index = 1;
+                                    for (Food food : foodList) {
                                         String imageFile = food.getImage();
                                         if (imageFile == null || imageFile.isEmpty()) {
                                             imageFile = "no-image.png";
@@ -65,6 +68,7 @@
                                         String formattedPrice = String.format("%,.0f", food.getPrice());
                                 %>
                                 <tr>
+                                    <td><%= index++ %></td>
                                     <td><strong><%= food.getName() %></strong></td>
                                     <td><span class="price-value"><%= formattedPrice %></span></td>
                                     <td>
@@ -76,7 +80,7 @@
                                     <td style="text-align: center;">
                                         <a href="${pageContext.request.contextPath}/FoodDetailServlet?foodId=<%= food.getId() %>"
                                            class="view-detail-btn">
-                                            🔎 Chi tiết
+                                            Xem Chi tiết
                                         </a>
                                     </td>
                                 </tr>

@@ -21,7 +21,10 @@ public class Member {
     // Constructors
     public Member() {
     }
-
+    public Member(Integer id, String name){
+        this.id=id;
+        this.name=name;
+    }
     public Member(Integer id, String name, String username, String password,
                   Date birthDate, String address, String email, String phone,
                   String role, String note) {

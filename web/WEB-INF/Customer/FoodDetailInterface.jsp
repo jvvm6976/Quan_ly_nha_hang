@@ -20,6 +20,7 @@
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/food-detail.css">
     </head>
     <body>
+        <header class="global-header">Nhà hàng RestMan</header>
         <%
             Food food = (Food) request.getAttribute("foodDetail");
             String foodImageFile = "no-image.png";
@@ -36,36 +37,39 @@
             }
         %>
         <div class="detail-container">
+            
+                        <div class="top-header-area">
+                <a href="<%= escapeHtml(returnUrl) %>" class="back-button">← Quay lại</a>
+                <h1 class="page-title">Chi tiết món ăn</h1>
+            </div>
+
             <% if (food != null) { %>
-                <h1 class="section-title">Thông tin món ăn</h1>
+                <div class="two-column-layout">
+                    
+                                        <div class="column image-column">
+                        <img src="${pageContext.request.contextPath}/images/<%= escapeHtml(foodImageFile) %>"
+                             alt="<%= escapeHtml(food.getName()) %>"
+                             class="food-image"
+                             onerror="this.src='${pageContext.request.contextPath}/images/no-image.png';">
+                    </div>
 
-                <div class="info-block">
-                    <h2 class="food-name"><%= escapeHtml(food.getName()) %></h2>
-                </div>
+                                        <div class="column info-column">
+                        <h2 class="food-name"><%= escapeHtml(food.getName()) %></h2>
 
-                <div class="image-block">
-                    <img src="${pageContext.request.contextPath}/images/<%= escapeHtml(foodImageFile) %>"
-                         alt="<%= escapeHtml(food.getName()) %>"
-                         class="food-image"
-                         onerror="this.src='${pageContext.request.contextPath}/images/no-image.png';">
-                </div>
+                        <div class="price-block">
+                            <span class="price-label">Giá bán</span>
+                            <p class="food-price"><%= String.format("%,.0f", food.getPrice()) %> VND</p>
+                        </div>
 
-                <div class="price-block">
-                    <span class="price-label">Giá bán</span>
-                    <p class="food-price"><%= String.format("%,.0f", food.getPrice()) %> VND</p>
-                </div>
-
-                <div class="description-card">
-                    <h2>Mô tả món ăn</h2>
-                    <p><%= escapeHtml(food.getDescription()) %></p>
+                        <div class="description-card">
+                            <h2>Mô tả món ăn</h2>
+                            <p><%= escapeHtml(food.getDescription()) %></p>
+                        </div>
+                    </div>
                 </div>
             <% } else { %>
                 <p class="not-found">Không tìm thấy thông tin món ăn!</p>
             <% } %>
-
-            <div class="button-group">
-                <a href="<%= escapeHtml(returnUrl) %>" class="back-button">← Quay lại</a>
-            </div>
         </div>
     </body>
 </html>

@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/customer-main.css">
     </head>
     <body>
+        <header class="global-header">Nhà hàng RestMan</header>
         <div class="container">
             <h1>🍽️ RestMan</h1>
 
@@ -21,8 +22,9 @@
             </div>
 
             <div class="footer">
-                <p>Restaurant Management System</p>
+                <p>Hệ thống quản lý nhà hàng RestMan</p>
             </div>
         </div>
     </body>
 </html>
+

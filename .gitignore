@@ -19,3 +19,4 @@ nb-configuration.xml
 .DS_Store
 Thumbs.db
 *.log
+/MovieRevenueReport/MovieRevenueReport-main/nbproject/private/
