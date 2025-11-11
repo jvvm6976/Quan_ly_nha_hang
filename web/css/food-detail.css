@@ -1,89 +1,134 @@
 /* CSS cho trang chi tiết món ăn - FoodDetailInterface.jsp */
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7fb;
     margin: 0;
-    padding: 40px 0;
-    min-height: 100vh;
+    padding: 0 16px 24px;
+}
+
+.global-header {
+    background: #3f8df8;
+    color: #fff;
+    text-align: center;
+    padding: 16px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
 }
 
 .detail-container {
-    width: min(900px, 90%);
-    margin: 0 auto;
+    width: min(880px, 100%);
+    margin: 24px auto;
     background-color: #ffffff;
-    padding: 36px;
-    border-radius: 14px;
-    box-shadow: 0 20px 50px rgba(80, 54, 148, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
 
-.section-title {
-    text-align: center;
-    font-size: 32px;
-    color: #333;
-    margin: 0 0 18px;
-    padding-bottom: 15px;
+/* Kiểu mới cho nút Quay lại và Tiêu đề Trang */
+.top-header-area {
+    /* display: flex; */
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
     border-bottom: 2px solid rgba(102, 126, 234, 0.25);
+    padding-bottom: 15px;
 }
 
-.info-block {
+.page-title {
     text-align: center;
-    margin-bottom: 24px;
+    font-size: 26px;
+    color: #333;
+    margin: 0;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #3f8df8;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.back-button:hover {
+    opacity: 0.85;
+}
+
+/* Bố cục 2 cột chính */
+.two-column-layout {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.column {
+    padding: 0;
+}
+
+.image-column {
+    flex: 1 1 350px; 
+    text-align: center;
+}
+
+.info-column {
+    flex: 1 1 450px; 
+}
+
+/* Điều chỉnh lại các kiểu thông tin cũ */
+.food-image {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
 }
 
 .food-name {
-    margin: 0;
-    font-size: 30px;
+    margin-top: 0;
+    font-size: 28px;
     color: #2c2d55;
-}
-
-.image-block {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.food-image {
-    width: 100%;
-    max-width: 360px;
-    border-radius: 16px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    text-align: left;
 }
 
 .price-block {
-    text-align: center;
-    margin: 20px 0 28px;
+    text-align: left;
+    margin: 15px 0 20px;
 }
 
 .price-label {
     display: block;
-    font-size: 14px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 1px;
     color: #7b7fb0;
-    margin-bottom: 6px;
+    margin-bottom: 3px;
 }
 
 .food-price {
     margin: 0;
-    color: #e74c3c;
-    font-size: 26px;
+    color: #1f4b99; /* Thay màu đỏ bằng màu xanh đậm */
+    font-size: 24px;
     font-weight: bold;
 }
 
 .description-card {
-    background: #ffffff;
+    background: #f9f9f9;
     border-radius: 12px;
-    border: 1px solid rgba(102, 126, 234, 0.2);
-    padding: 24px;
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.12);
+    border: 1px solid #e5e7eb;
+    padding: 20px;
     margin-top: 18px;
 }
 
 .description-card h2 {
     margin: 0 0 12px;
-    font-size: 20px;
+    font-size: 18px;
     color: #344268;
 }
 
@@ -91,46 +136,43 @@ body {
     margin: 0;
     line-height: 1.6;
     color: #444;
+    font-size: 15px;
 }
 
 .not-found {
     text-align: center;
-    color: #e74c3c;
+    color: #4a5568; /* Thay màu đỏ bằng màu xám đậm */
     font-size: 16px;
 }
 
-.button-group {
-    text-align: center;
-    margin-top: 32px;
-}
-
-.back-button {
-    display: inline-block;
-    padding: 10px 30px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    text-decoration: none;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.back-button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 24px rgba(102, 126, 234, 0.35);
-}
-
-@media (max-width: 768px) {
-    .detail-container {
-        padding: 28px;
+/* Media query cho màn hình nhỏ */
+@media (max-width: 800px) {
+    .two-column-layout {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .food-name {
+    .image-column {
+        order: 1;
+    }
+
+    .info-column {
+        order: 2;
+    }
+
+    .food-image {
+        max-width: 100%;
+    }
+
+    .page-title {
+        text-align: center;
+        flex-grow: 1;
         font-size: 24px;
     }
-
-    .food-price {
-        font-size: 20px;
+    
+    .top-header-area {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
     }
 }
